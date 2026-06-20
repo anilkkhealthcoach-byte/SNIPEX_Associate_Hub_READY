@@ -1,0 +1,230 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role { USER ADMIN }
+enum PlanCode { FREE STARTER GROWTH LEADER }
+enum AccessLevel { FREE PREMIUM LEADER }
+enum SubscriptionStatus { ACTIVE EXPIRED CANCELLED }
+enum PaymentStatus { PENDING SUCCESS FAILED REFUNDED }
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  plan         PlanCode @default(FREE)
+  currency     String   @default("INR")
+  timezone     String   @default("Asia/Kolkata")
+  createdAt    DateTime @default(now())
+  subscriptions Subscription[]
+  payments      Payment[]
+  dailyUsage    DailyVideoUsage[]
+  videoProgress VideoProgress[]
+  prospects     Prospect[]
+  serviceRequests ServiceRequest[]
+}
+
+model Plan {
+  id        String @id @default(cuid())
+  code      PlanCode @unique
+  name      String
+  monthlyINR Int
+  annualINR Int
+  monthlyUSD Int
+  annualUSD Int
+  badge     String
+  features  Json
+  active    Boolean @default(true)
+}
+
+model Subscription {
+  id        String @id @default(cuid())
+  userId    String
+  planCode  PlanCode
+  billing   String
+  currency  String
+  status    SubscriptionStatus @default(ACTIVE)
+  startedAt DateTime @default(now())
+  expiresAt DateTime
+  amount    Int
+  user      User @relation(fields: [userId], references: [id])
+}
+
+model Payment {
+  id        String @id @default(cuid())
+  userId    String
+  planCode  PlanCode
+  billing   String
+  currency  String
+  amount    Int
+  discount  Int @default(0)
+  provider  String
+  status    PaymentStatus @default(PENDING)
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id])
+}
+
+model Coupon {
+  id     String @id @default(cuid())
+  code   String @unique
+  type   String
+  value  Int
+  active Boolean @default(true)
+  note   String?
+}
+
+model Course {
+  id          String @id @default(cuid())
+  slug        String @unique
+  title       String
+  category    String
+  access      AccessLevel @default(FREE)
+  description String
+  lessons     Lesson[]
+}
+
+model Lesson {
+  id       String @id @default(cuid())
+  courseId String
+  title    String
+  type     String
+  minutes  Int
+  content  String
+  videoId  String?
+  course   Course @relation(fields: [courseId], references: [id])
+}
+
+model Video {
+  id          String @id @default(cuid())
+  title       String
+  description String
+  src         String
+  access      String
+  category    String
+  duration    String?
+  createdAt   DateTime @default(now())
+  progress    VideoProgress[]
+}
+
+model DailyVideoUsage {
+  id              String @id @default(cuid())
+  userId          String
+  date            String
+  usedSeconds     Int @default(0)
+  activeSessionId String?
+  lastHeartbeatAt DateTime?
+  user            User @relation(fields: [userId], references: [id])
+  @@unique([userId, date])
+}
+
+model VideoProgress {
+  id          String @id @default(cuid())
+  userId      String
+  videoId     String
+  currentTime Int @default(0)
+  completed   Boolean @default(false)
+  updatedAt   DateTime @updatedAt
+  user        User @relation(fields: [userId], references: [id])
+  video       Video @relation(fields: [videoId], references: [id])
+  @@unique([userId, videoId])
+}
+
+model BlogPost {
+  id        String @id @default(cuid())
+  slug      String @unique
+  title     String
+  category  String
+  tags      Json
+  access    AccessLevel @default(FREE)
+  excerpt   String
+  body      String
+  image     String?
+  published Boolean @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Service {
+  id          String @id @default(cuid())
+  slug        String @unique
+  title       String
+  priceINR    Int
+  priceUSD    Int
+  description String
+  access      AccessLevel @default(FREE)
+}
+
+model ServiceRequest {
+  id             String @id @default(cuid())
+  userId         String
+  serviceId      String?
+  name           String
+  phone          String?
+  email          String
+  city           String?
+  associateLevel String?
+  problem        String
+  status         String @default("New")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  user           User @relation(fields: [userId], references: [id])
+}
+
+model ProblemTemplate {
+  id          String @id @default(cuid())
+  slug        String @unique
+  title       String
+  category    String
+  access      AccessLevel @default(FREE)
+  questions   Json
+  explanation String
+  steps       Json
+  whatsapp    String
+  call        String
+  mistakes    Json
+  nextAction  String
+}
+
+model ScriptTemplate {
+  id       String @id @default(cuid())
+  title    String
+  category String
+  access   AccessLevel @default(FREE)
+  body     String
+}
+
+model Prospect {
+  id               String @id @default(cuid())
+  userId           String
+  name             String
+  phone            String?
+  email            String?
+  city             String?
+  source           String?
+  interestLevel    String?
+  notes            String?
+  nextFollowUpDate String?
+  reminderStatus   String?
+  status           String @default("New Lead")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  user             User @relation(fields: [userId], references: [id])
+}
+
+model DailyChecklistTemplate {
+  id       String @id @default(cuid())
+  title    String
+  category String
+  access   AccessLevel @default(FREE)
+}
+
+model Badge { id String @id @default(cuid()); title String; description String? }
+model Testimonial { id String @id @default(cuid()); name String; role String; text String }
+model FAQ { id String @id @default(cuid()); q String; a String }
+model AdminSetting { id String @id @default(cuid()); key String @unique; value Json }

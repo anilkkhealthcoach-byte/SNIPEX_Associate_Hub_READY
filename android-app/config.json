@@ -1,0 +1,13 @@
+{
+  "appName": "SNIPEX Associate Hub",
+  "packageName": "com.snipex.associatehub",
+  "productionUrl": "https://your-domain.com",
+  "billingProductIds": [
+    "starter_monthly",
+    "starter_annual",
+    "growth_monthly",
+    "growth_annual",
+    "leader_monthly",
+    "leader_annual"
+  ]
+}

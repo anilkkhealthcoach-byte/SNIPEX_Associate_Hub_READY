@@ -1,0 +1,1597 @@
+{
+  "meta": {
+    "version": 1,
+    "seededAt": "2026-06-18T22:30:05.535Z",
+    "disclaimer": "This platform is an independent associate education and business-support platform. It is not the official Herbalife corporate website unless explicitly stated by authorized brand ownership. All wellness, product, income, and business-related content must follow applicable laws, brand guidelines, and platform policies."
+  },
+  "settings": {
+    "platformName": "SNIPEX Associate Hub",
+    "brandOptions": [
+      "SNIPEX Associate Hub",
+      "SNIPEX Herbal Growth Academy",
+      "SNIPEX Associate Culture Club",
+      "SNIPEX Herbalife Associate Learning Hub",
+      "Associate Success Hub by SNIPEX"
+    ],
+    "defaultCurrency": "INR",
+    "timezone": "Asia/Kolkata",
+    "appUrl": "http://localhost:5055",
+    "supportEmail": "support@snipex.local"
+  },
+  "users": [
+    {
+      "id": "usr_mqk2p49r_c32a34fa",
+      "name": "SNIPEX Admin",
+      "email": "admin@snipex.local",
+      "passwordHash": "04a8dd7dc717963c755c3a1b:7cb4f8841662c0d672da5ec396eeabfbc2f561a1957adbe5521c2385148a180c",
+      "role": "ADMIN",
+      "plan": "LEADER",
+      "currency": "INR",
+      "timezone": "Asia/Kolkata",
+      "createdAt": "2026-06-18T22:30:05.562Z",
+      "favorites": []
+    },
+    {
+      "id": "usr_mqk2p49r_c5924486",
+      "name": "Demo Associate",
+      "email": "associate@snipex.local",
+      "passwordHash": "517681be6bfcf3c00bd050c9:5b638a0cacf3f3dbbaf293f162ffee8c331edcb7f6decb3876617e1f11a2d95f",
+      "role": "USER",
+      "plan": "STARTER",
+      "currency": "INR",
+      "timezone": "Asia/Kolkata",
+      "createdAt": "2026-06-18T22:30:05.585Z",
+      "favorites": []
+    },
+    {
+      "id": "usr_c5e1ccc197",
+      "name": "Demo Coach",
+      "email": "coach@snipex.local",
+      "passwordHash": "517681be6bfcf3c00bd050c9:5b638a0cacf3f3dbbaf293f162ffee8c331edcb7f6decb3876617e1f11a2d95f",
+      "role": "COACH",
+      "plan": "LEADER",
+      "currency": "INR",
+      "timezone": "Asia/Kolkata",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "favorites": []
+    },
+    {
+      "id": "usr_adf8012b84",
+      "name": "Leader Coach",
+      "email": "leader@snipex.local",
+      "passwordHash": "517681be6bfcf3c00bd050c9:5b638a0cacf3f3dbbaf293f162ffee8c331edcb7f6decb3876617e1f11a2d95f",
+      "role": "LEADER_COACH",
+      "plan": "LEADER",
+      "currency": "INR",
+      "timezone": "Asia/Kolkata",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "favorites": []
+    },
+    {
+      "id": "usr_387e11571f",
+      "name": "New Associate Demo",
+      "email": "newassociate@snipex.local",
+      "passwordHash": "517681be6bfcf3c00bd050c9:5b638a0cacf3f3dbbaf293f162ffee8c331edcb7f6decb3876617e1f11a2d95f",
+      "role": "NEW_ASSOCIATE",
+      "plan": "STARTER",
+      "currency": "INR",
+      "timezone": "Asia/Kolkata",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "favorites": []
+    }
+  ],
+  "sessions": [
+    {
+      "token": "82c95ad0d5cf585a2a80984fe3cbc8df98034f96d1a40c5feb9df879b5a63783",
+      "userId": "usr_mqk2p49r_c5924486",
+      "createdAt": "2026-06-18T22:30:35.461Z",
+      "expiresAt": "2026-07-18T22:30:35.462Z"
+    },
+    {
+      "token": "e333d42a75fa09e3b6bdc0bde033c115d63d9bbce8eab1212cbbd9ab73e9c3d9",
+      "userId": "usr_mqk2p49r_c5924486",
+      "provider": "demo",
+      "createdAt": "2026-06-19T21:07:32.062Z",
+      "expiresAt": "2026-07-19T21:07:32.062Z"
+    },
+    {
+      "token": "c762df31528bada90910947b0c6047337a035ddb6da1ad0c1ae956f0b8cddc79",
+      "userId": "usr_mqk2p49r_c5924486",
+      "provider": "demo",
+      "createdAt": "2026-06-20T04:18:17.475Z",
+      "expiresAt": "2026-07-20T04:18:17.475Z"
+    },
+    {
+      "token": "48087a466cf3d3f25918cfd4848ee120b893265ffba578d35196b3d6980b6baf",
+      "userId": "usr_mqk2p49r_c5924486",
+      "provider": "demo",
+      "createdAt": "2026-06-20T04:19:13.493Z",
+      "expiresAt": "2026-07-20T04:19:13.494Z"
+    }
+  ],
+  "plans": [
+    {
+      "id": "plan_mqk2p49r_a1a35535",
+      "code": "FREE",
+      "name": "Free Plan",
+      "monthlyINR": 0,
+      "annualINR": 0,
+      "monthlyUSD": 0,
+      "annualUSD": 0,
+      "badge": "Start Free",
+      "features": [
+        "Selected blogs",
+        "Basic associate culture articles",
+        "Limited free resources",
+        "No premium videos",
+        "No premium tools"
+      ],
+      "access": "FREE",
+      "active": true
+    },
+    {
+      "id": "plan_mqk2p49r_3e35036f",
+      "code": "STARTER",
+      "name": "Starter Plan",
+      "monthlyINR": 499,
+      "annualINR": 4999,
+      "monthlyUSD": 9,
+      "annualUSD": 90,
+      "badge": "Save 2 Months",
+      "features": [
+        "Daily video room",
+        "Starter roadmap",
+        "Basic scripts",
+        "Selected problem solver templates"
+      ],
+      "access": "PREMIUM",
+      "active": true
+    },
+    {
+      "id": "plan_mqk2p49r_93807aec",
+      "code": "GROWTH",
+      "name": "Growth Plan",
+      "monthlyINR": 999,
+      "annualINR": 9999,
+      "monthlyUSD": 19,
+      "annualUSD": 180,
+      "badge": "Best Value",
+      "features": [
+        "All Starter features",
+        "CRM",
+        "DMO dashboard",
+        "Objection center",
+        "Social media planner"
+      ],
+      "access": "PREMIUM",
+      "active": true
+    },
+    {
+      "id": "plan_mqk2p49r_291e48b3",
+      "code": "LEADER",
+      "name": "Leader Plan",
+      "monthlyINR": 1999,
+      "annualINR": 19999,
+      "monthlyUSD": 39,
+      "annualUSD": 360,
+      "badge": "Maximum Access",
+      "features": [
+        "Everything in Growth",
+        "Leader-only videos",
+        "90-day leader roadmap",
+        "Advanced culture tools",
+        "Team onboarding assets"
+      ],
+      "access": "LEADER",
+      "active": true
+    }
+  ],
+  "coupons": [
+    {
+      "id": "coupon_mqk2p4b5_48f6dedd",
+      "code": "LAUNCH20",
+      "type": "PERCENT",
+      "value": 20,
+      "active": true,
+      "note": "Launch offer coupon"
+    },
+    {
+      "id": "coupon_mqk2p4b5_517d4222",
+      "code": "SNIPEX100",
+      "type": "FLAT_INR",
+      "value": 100,
+      "active": true,
+      "note": "INR discount"
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "sub_mqlf6uw7_be3fbe0d",
+      "userId": "usr_mqk2p49r_c5924486",
+      "planCode": "STARTER",
+      "plan": "starter",
+      "billing": "MONTHLY",
+      "billingCycle": "monthly",
+      "currency": "INR",
+      "status": "ACTIVE",
+      "startedAt": "2026-06-19T21:07:34.759Z",
+      "starts_at": "2026-06-19T21:07:34.759Z",
+      "expiresAt": "2026-07-19T21:07:34.759Z",
+      "expires_at": "2026-07-19T21:07:34.759Z",
+      "amount": 399,
+      "provider": "RAZORPAY_DEMO",
+      "provider_subscription_id": "pay_demo_test"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay_mqlf6tw6_5121a1cf",
+      "userId": "usr_mqk2p49r_c5924486",
+      "planCode": "STARTER",
+      "billing": "MONTHLY",
+      "currency": "INR",
+      "amount": 399,
+      "amountPaise": 39900,
+      "discount": 100,
+      "coupon": "LAUNCH20",
+      "provider": "RAZORPAY_DEMO",
+      "status": "SUCCESS",
+      "orderId": "order_demo_79ce3112eb574061",
+      "order_id": "order_demo_79ce3112eb574061",
+      "createdAt": "2026-06-19T21:07:33.462Z",
+      "note": "Demo mode order. Add Razorpay keys and DEMO_MODE=false for live verification.",
+      "paymentId": "pay_demo_test",
+      "payment_id": "pay_demo_test",
+      "signature": "DEMO_VERIFIED",
+      "verifiedAt": "2026-06-19T21:07:34.758Z"
+    }
+  ],
+  "videos": [
+    {
+      "id": "vid_mqk2p4b5_05ec65d6",
+      "title": "Welcome to Daily Associate Video Room",
+      "description": "Sample local video. Admin can replace this with your training upload.",
+      "src": "/uploads/sample-training.mp4",
+      "access": "FREE_DAILY_ROOM",
+      "category": "New Associate",
+      "duration": "00:00:06",
+      "createdAt": "2026-06-18T22:30:05.585Z"
+    },
+    {
+      "id": "vid_mqk2p4b5_40cbab61",
+      "title": "Follow-up Discipline Training",
+      "description": "Premium training placeholder.",
+      "src": "/uploads/sample-training.mp4",
+      "access": "PREMIUM_COURSE",
+      "category": "Follow-up",
+      "duration": "00:00:06",
+      "createdAt": "2026-06-18T22:30:05.585Z"
+    },
+    {
+      "id": "vid_mqk2p4b5_68052b31",
+      "title": "Leader Culture Session",
+      "description": "Leader-only training placeholder.",
+      "src": "/uploads/sample-training.mp4",
+      "access": "LEADER_ONLY",
+      "category": "Leadership",
+      "duration": "00:00:06",
+      "createdAt": "2026-06-18T22:30:05.585Z"
+    }
+  ],
+  "dailyUsage": [
+    {
+      "id": "usage_mqk2pucf_349fc7ae",
+      "userId": "usr_mqk2p49r_c5924486",
+      "date": "2026-06-19",
+      "usedSeconds": 5,
+      "activeSessionId": "test",
+      "lastHeartbeatAt": "2026-06-18T22:30:39.328Z"
+    }
+  ],
+  "videoProgress": [
+    {
+      "id": "vprog_mqk2pucg_755e5dba",
+      "userId": "usr_mqk2p49r_c5924486",
+      "videoId": "vid_mqk2p4b5_05ec65d6",
+      "currentTime": 3,
+      "completed": false,
+      "updatedAt": "2026-06-18T22:30:39.328Z"
+    }
+  ],
+  "courses": [
+    {
+      "id": "course_mqk2p49r_53bab345",
+      "slug": "new-associate-start-here",
+      "title": "New Associate Start Here",
+      "category": "New Associate Start Here",
+      "access": "FREE",
+      "description": "A clear first-week learning path for a new wellness associate.",
+      "lessons": [
+        {
+          "id": "lesson_mqk2p4b5_ff359559",
+          "title": "Platform Orientation",
+          "type": "text",
+          "minutes": 8,
+          "content": "Understand dashboard, video room, scripts, CRM and daily routine."
+        },
+        {
+          "id": "lesson_mqk2p4b5_5058f2c4",
+          "title": "First 10 Contacts",
+          "type": "video",
+          "minutes": 12,
+          "videoId": null,
+          "content": "How to prepare your first warm contact list ethically."
+        },
+        {
+          "id": "lesson_mqk2p4b5_abf11779",
+          "title": "Safe Claims Checklist",
+          "type": "text",
+          "minutes": 10,
+          "content": "Avoid cure claims, guaranteed income and misleading before/after promises."
+        }
+      ]
+    },
+    {
+      "id": "course_mqk2p49r_24ce7a58",
+      "slug": "daily-method-of-operation",
+      "title": "Daily Method of Operation",
+      "category": "Daily Method of Operation",
+      "access": "PREMIUM",
+      "description": "Build a daily rhythm for consistent, compliant growth.",
+      "lessons": [
+        {
+          "id": "lesson_mqk2p4b5_fb3c32c2",
+          "title": "Morning Plan",
+          "type": "text",
+          "minutes": 7,
+          "content": "Plan learning, prospecting, follow-up and customer care."
+        },
+        {
+          "id": "lesson_mqk2p4b5_e9990f28",
+          "title": "Night Review",
+          "type": "text",
+          "minutes": 7,
+          "content": "Review score and prepare tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "course_mqk2p49r_603ea104",
+      "slug": "prospecting-and-invitation",
+      "title": "Prospecting and Invitation",
+      "category": "Prospecting and Invitation",
+      "access": "PREMIUM",
+      "description": "Scripts and systems for respectful invitations.",
+      "lessons": [
+        {
+          "id": "lesson_mqk2p4b5_6e7d2fa8",
+          "title": "Invitation Basics",
+          "type": "text",
+          "minutes": 10,
+          "content": "Keep message short, human, non-pushy and clear."
+        }
+      ]
+    },
+    {
+      "id": "course_mqk2p49r_5a8b4e99",
+      "slug": "objection-handling-mastery",
+      "title": "Objection Handling Mastery",
+      "category": "Objection Handling",
+      "access": "PREMIUM",
+      "description": "Answer doubts without pressure or false claims.",
+      "lessons": [
+        {
+          "id": "lesson_mqk2p4b5_5d3b53ef",
+          "title": "Listen Before Reply",
+          "type": "text",
+          "minutes": 9,
+          "content": "Clarify the real concern before sending a script."
+        }
+      ]
+    },
+    {
+      "id": "course_mqk2p49r_5cceb302",
+      "slug": "leadership-culture",
+      "title": "Leadership Culture",
+      "category": "Leadership Training",
+      "access": "LEADER",
+      "description": "Team respect, events, onboarding and ethical leadership.",
+      "lessons": [
+        {
+          "id": "lesson_mqk2p4b5_46383160",
+          "title": "Leader Mindset",
+          "type": "text",
+          "minutes": 11,
+          "content": "Serve first. Guide with clarity. Never pressure or mislead."
+        }
+      ]
+    }
+  ],
+  "blogPosts": [
+    {
+      "id": "blog_mqk2p4b5_84818bf2",
+      "slug": "first-7-days-as-new-associate",
+      "title": "First 7 Days as a New Associate",
+      "category": "Associate Growth",
+      "tags": [
+        "starter",
+        "roadmap"
+      ],
+      "access": "FREE",
+      "featured": true,
+      "excerpt": "A simple first-week plan to avoid confusion.",
+      "body": "Start with product knowledge basics, safe communication, list building, and daily learning. Avoid income promises and health cure claims.",
+      "image": "/assets/blog-growth.svg",
+      "published": true,
+      "createdAt": "2026-06-18T22:30:05.585Z"
+    },
+    {
+      "id": "blog_mqk2p4b5_a6f00da2",
+      "slug": "how-to-follow-up-without-pressure",
+      "title": "How to Follow Up Without Pressure",
+      "category": "Customer Care",
+      "tags": [
+        "follow-up"
+      ],
+      "access": "FREE",
+      "featured": true,
+      "excerpt": "Respectful follow-up builds trust.",
+      "body": "Use short, helpful reminders. Ask if they need clarity. Do not spam, guilt, or overpromise.",
+      "image": "/assets/blog-care.svg",
+      "published": true,
+      "createdAt": "2026-06-18T22:30:05.585Z"
+    },
+    {
+      "id": "blog_mqk2p4b5_1b87a16a",
+      "slug": "social-media-content-compliance",
+      "title": "Social Media Content Compliance Basics",
+      "category": "Compliance",
+      "tags": [
+        "social",
+        "compliance"
+      ],
+      "access": "PREMIUM",
+      "featured": false,
+      "excerpt": "Avoid risky claims and build long-term trust.",
+      "body": "Use lifestyle, routine, learning and community content. Avoid guaranteed transformations, cure claims or income guarantees.",
+      "image": "/assets/blog-compliance.svg",
+      "published": true,
+      "createdAt": "2026-06-18T22:30:05.585Z"
+    }
+  ],
+  "services": [
+    {
+      "id": "svc_mqk2p4b5_1aab66be",
+      "slug": "profile-setup-help",
+      "title": "Profile Setup Help",
+      "priceINR": 499,
+      "priceUSD": 9,
+      "description": "Get guidance for a clean associate profile and bio.",
+      "access": "FREE"
+    },
+    {
+      "id": "svc_mqk2p4b5_61bb6e83",
+      "slug": "poster-banner-design",
+      "title": "Poster/Banner Design Request",
+      "priceINR": 999,
+      "priceUSD": 19,
+      "description": "Request compliant poster/banner ideas for events or learning.",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "svc_mqk2p4b5_71ed535a",
+      "slug": "script-support",
+      "title": "Script Support",
+      "priceINR": 799,
+      "priceUSD": 15,
+      "description": "Personalized invitation and follow-up script help.",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "svc_mqk2p4b5_256df100",
+      "slug": "compliance-review",
+      "title": "Compliance Content Review",
+      "priceINR": 1499,
+      "priceUSD": 29,
+      "description": "Review wording for safe wellness/business content.",
+      "access": "LEADER"
+    },
+    {
+      "id": "svc_mqk2p4b5_bc984c61",
+      "slug": "team-onboarding-plan",
+      "title": "Team Onboarding Plan",
+      "priceINR": 1999,
+      "priceUSD": 39,
+      "description": "Create a team onboarding checklist and session plan.",
+      "access": "LEADER"
+    }
+  ],
+  "serviceRequests": [],
+  "problems": [
+    {
+      "id": "prob_mqk2p4b5_edafc649",
+      "slug": "do-not-know-how-to-start",
+      "title": "I do not know how to start",
+      "category": "Starter",
+      "access": "FREE",
+      "questions": [
+        "How many days have you been active?",
+        "Do you have a contact list?",
+        "What is your biggest fear?"
+      ],
+      "explanation": "Most new associates are confused because they try to do everything at once.",
+      "steps": [
+        "Complete the 7-day starter roadmap.",
+        "Write 20 warm contacts.",
+        "Watch one starter video.",
+        "Send 3 simple invitations.",
+        "Review your DMO score at night."
+      ],
+      "whatsapp": "Hi {name}, I am learning a new wellness business system and would value your feedback. Can I share a short overview?",
+      "call": "Keep the call under 2 minutes. Ask permission first, then invite for a short overview.",
+      "mistakes": [
+        "Do not over-explain.",
+        "Do not make income or cure claims.",
+        "Do not pressure family/friends."
+      ],
+      "nextAction": "Open roadmap and complete Day 1."
+    },
+    {
+      "id": "prob_mqk2p4b5_090504f0",
+      "slug": "people-say-product-costly",
+      "title": "People say product is costly",
+      "category": "Objection",
+      "access": "FREE",
+      "questions": [
+        "Did they compare price or value?",
+        "Are they a customer or prospect?",
+        "Did they ask for details?"
+      ],
+      "explanation": "Price objection usually means value is not clear yet.",
+      "steps": [
+        "Acknowledge the concern.",
+        "Explain value without exaggerated claims.",
+        "Offer smaller starter guidance if available.",
+        "Ask what result or routine they are looking for."
+      ],
+      "whatsapp": "I understand. Many people first compare price only. The right way is to understand routine, usage and value. I can explain simply, no pressure.",
+      "call": "Acknowledge first, then ask what they are comparing with.",
+      "mistakes": [
+        "Do not argue.",
+        "Do not promise guaranteed results.",
+        "Do not discount without plan."
+      ],
+      "nextAction": "Send value explanation and schedule follow-up."
+    },
+    {
+      "id": "prob_mqk2p4b5_64341ce6",
+      "slug": "people-do-not-reply",
+      "title": "People do not reply",
+      "category": "Follow-up",
+      "access": "PREMIUM",
+      "questions": [
+        "How many follow-ups sent?",
+        "Was the first message personal?",
+        "Did you ask a clear question?"
+      ],
+      "explanation": "No reply often means message was too long, unclear or sent at wrong time.",
+      "steps": [
+        "Wait respectfully.",
+        "Send a short follow-up.",
+        "Ask a yes/no question.",
+        "Stop after reasonable attempts."
+      ],
+      "whatsapp": "Hi {name}, just checking if you got time to see my last message. Should I send the short details here?",
+      "call": "Keep tone friendly and optional.",
+      "mistakes": [
+        "Do not spam.",
+        "Do not guilt-trip.",
+        "Do not send 10 messages."
+      ],
+      "nextAction": "Use Follow-up 1 script from library."
+    }
+  ],
+  "scripts": [
+    {
+      "id": "script_mqk2p4b5_bcf54351",
+      "title": "New Invitation",
+      "category": "Invitation",
+      "access": "FREE",
+      "body": "Hi {name}, I am learning a wellness business system and wanted to invite you to see a short overview. No pressure — can I share details?"
+    },
+    {
+      "id": "script_mqk2p4b5_7b16f213",
+      "title": "Warm Market Message",
+      "category": "Invitation",
+      "access": "FREE",
+      "body": "Hey {name}, I trust your opinion. I have started something in wellness and would love your honest feedback on a short presentation."
+    },
+    {
+      "id": "script_mqk2p4b5_77c61130",
+      "title": "Follow-up 1",
+      "category": "Follow-up",
+      "access": "FREE",
+      "body": "Hi {name}, did you get a chance to check the information I sent? I can answer any question simply."
+    },
+    {
+      "id": "script_mqk2p4b5_64017059",
+      "title": "Follow-up After No Reply",
+      "category": "Follow-up",
+      "access": "PREMIUM",
+      "body": "Hi {name}, no hurry. Should I send a shorter summary or close this for now?"
+    },
+    {
+      "id": "script_mqk2p4b5_ce62a638",
+      "title": "Price Objection",
+      "category": "Objection",
+      "access": "FREE",
+      "body": "I understand. Instead of only price, it is better to see value, usage and your goal. I can explain in simple points."
+    },
+    {
+      "id": "script_mqk2p4b5_fd20b1e7",
+      "title": "Event Invite",
+      "category": "Event",
+      "access": "PREMIUM",
+      "body": "Hi {name}, we have a short learning session this week about wellness routine and business basics. Would you like to attend as a guest?"
+    },
+    {
+      "id": "script_mqk2p4b5_6118abeb",
+      "title": "Customer Care After Purchase",
+      "category": "Customer Care",
+      "access": "PREMIUM",
+      "body": "Hi {name}, just checking if you started your routine. Tell me if you need usage guidance or have any doubt."
+    },
+    {
+      "id": "script_mqk2p4b5_0003aa3c",
+      "title": "Team Motivation Message",
+      "category": "Team",
+      "access": "LEADER",
+      "body": "Team, today focus on simple actions: learn, invite, follow-up, serve customers, and review. Consistency beats pressure."
+    }
+  ],
+  "socialIdeas": [
+    {
+      "id": "social_mqk2p4b5_843910bb",
+      "day": 1,
+      "title": "Day 1 Content Idea",
+      "type": "Post",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "FREE"
+    },
+    {
+      "id": "social_mqk2p4b6_a21e833a",
+      "day": 2,
+      "title": "Day 2 Content Idea",
+      "type": "Reel",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "FREE"
+    },
+    {
+      "id": "social_mqk2p4b6_bbf70af8",
+      "day": 3,
+      "title": "Day 3 Content Idea",
+      "type": "Story",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "FREE"
+    },
+    {
+      "id": "social_mqk2p4b6_0f1319a1",
+      "day": 4,
+      "title": "Day 4 Content Idea",
+      "type": "Post",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "FREE"
+    },
+    {
+      "id": "social_mqk2p4b6_aa65b7f7",
+      "day": 5,
+      "title": "Day 5 Content Idea",
+      "type": "Reel",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "FREE"
+    },
+    {
+      "id": "social_mqk2p4b6_7a6bff80",
+      "day": 6,
+      "title": "Day 6 Content Idea",
+      "type": "Story",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "FREE"
+    },
+    {
+      "id": "social_mqk2p4b6_295759eb",
+      "day": 7,
+      "title": "Day 7 Content Idea",
+      "type": "Post",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "FREE"
+    },
+    {
+      "id": "social_mqk2p4b6_9c12a174",
+      "day": 8,
+      "title": "Day 8 Content Idea",
+      "type": "Reel",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_720c0511",
+      "day": 9,
+      "title": "Day 9 Content Idea",
+      "type": "Story",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_2b718037",
+      "day": 10,
+      "title": "Day 10 Content Idea",
+      "type": "Post",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_d18ae346",
+      "day": 11,
+      "title": "Day 11 Content Idea",
+      "type": "Reel",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_b6a49f5c",
+      "day": 12,
+      "title": "Day 12 Content Idea",
+      "type": "Story",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_50ff39bd",
+      "day": 13,
+      "title": "Day 13 Content Idea",
+      "type": "Post",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_8bffa544",
+      "day": 14,
+      "title": "Day 14 Content Idea",
+      "type": "Reel",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_04066dbe",
+      "day": 15,
+      "title": "Day 15 Content Idea",
+      "type": "Story",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_9b5d6649",
+      "day": 16,
+      "title": "Day 16 Content Idea",
+      "type": "Post",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_ba60e077",
+      "day": 17,
+      "title": "Day 17 Content Idea",
+      "type": "Reel",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_68335150",
+      "day": 18,
+      "title": "Day 18 Content Idea",
+      "type": "Story",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_c0cd7d4d",
+      "day": 19,
+      "title": "Day 19 Content Idea",
+      "type": "Post",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_9f58519d",
+      "day": 20,
+      "title": "Day 20 Content Idea",
+      "type": "Reel",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_20708ba1",
+      "day": 21,
+      "title": "Day 21 Content Idea",
+      "type": "Story",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_492d9c6b",
+      "day": 22,
+      "title": "Day 22 Content Idea",
+      "type": "Post",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_a5a651e2",
+      "day": 23,
+      "title": "Day 23 Content Idea",
+      "type": "Reel",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_6fa8ebf7",
+      "day": 24,
+      "title": "Day 24 Content Idea",
+      "type": "Story",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_9a0c9e10",
+      "day": 25,
+      "title": "Day 25 Content Idea",
+      "type": "Post",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_16ca46da",
+      "day": 26,
+      "title": "Day 26 Content Idea",
+      "type": "Reel",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_ef0052c5",
+      "day": 27,
+      "title": "Day 27 Content Idea",
+      "type": "Story",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_ed59e016",
+      "day": 28,
+      "title": "Day 28 Content Idea",
+      "type": "Post",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_b812f5f2",
+      "day": 29,
+      "title": "Day 29 Content Idea",
+      "type": "Reel",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "social_mqk2p4b6_c9f69428",
+      "day": 30,
+      "title": "Day 30 Content Idea",
+      "type": "Story",
+      "caption": "Share one safe learning point from your associate journey. Keep it honest and avoid income/medical claims.",
+      "hashtags": "#wellnessjourney #learning #discipline",
+      "access": "PREMIUM"
+    }
+  ],
+  "culture": [
+    {
+      "id": "culture_mqk2p4b6_5e1e1fca",
+      "title": "Customer-first Mindset",
+      "type": "Module",
+      "access": "FREE",
+      "body": "Serve the person first. Understand their needs. Do not push products or business."
+    },
+    {
+      "id": "culture_mqk2p4b6_3238faa0",
+      "title": "Follow-up Ethics",
+      "type": "Guide",
+      "access": "FREE",
+      "body": "Follow up with respect. Give space. Stop when the person says no."
+    },
+    {
+      "id": "culture_mqk2p4b6_c1628707",
+      "title": "Leadership Attitude",
+      "type": "Module",
+      "access": "LEADER",
+      "body": "Leaders create clarity, safety, discipline and culture."
+    }
+  ],
+  "cultureQuotes": [
+    "Discipline creates trust.",
+    "Serve first, sell second.",
+    "Clear communication beats pressure.",
+    "A strong team culture starts with respect."
+  ],
+  "roadmap": [
+    {
+      "id": "road_mqk2p4b6_0b20b74e",
+      "title": "7-Day Starter Roadmap",
+      "days": 7,
+      "access": "FREE",
+      "steps": [
+        "Complete profile",
+        "Watch starter video",
+        "Write 20 contacts",
+        "Send 3 invitations",
+        "Learn safe claims",
+        "Complete DMO checklist",
+        "Review week and plan next steps"
+      ]
+    },
+    {
+      "id": "road_mqk2p4b6_ac152e49",
+      "title": "30-Day Growth Roadmap",
+      "days": 30,
+      "access": "PREMIUM",
+      "steps": [
+        "Build daily DMO",
+        "Track leads",
+        "Follow-up every day",
+        "Post compliant content",
+        "Attend weekly learning",
+        "Review CRM",
+        "Improve scripts weekly"
+      ]
+    },
+    {
+      "id": "road_mqk2p4b6_85e1a195",
+      "title": "90-Day Leader Roadmap",
+      "days": 90,
+      "access": "LEADER",
+      "steps": [
+        "Build onboarding flow",
+        "Host team session",
+        "Coach follow-up ethics",
+        "Review culture score",
+        "Create weekly challenge",
+        "Build leaders",
+        "Audit compliance"
+      ]
+    }
+  ],
+  "prospects": [],
+  "dmoTemplates": [
+    {
+      "id": "dmo_mqk2p4b6_b1682a1b",
+      "title": "Morning mindset checklist",
+      "category": "Morning",
+      "access": "FREE"
+    },
+    {
+      "id": "dmo_mqk2p4b6_a20f789b",
+      "title": "Prospecting checklist",
+      "category": "Prospecting",
+      "access": "FREE"
+    },
+    {
+      "id": "dmo_mqk2p4b6_708f08f9",
+      "title": "Follow-up checklist",
+      "category": "Follow-up",
+      "access": "FREE"
+    },
+    {
+      "id": "dmo_mqk2p4b6_26e94b4c",
+      "title": "Customer care checklist",
+      "category": "Care",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "dmo_mqk2p4b6_6be49c9a",
+      "title": "Social media task checklist",
+      "category": "Social",
+      "access": "PREMIUM"
+    },
+    {
+      "id": "dmo_mqk2p4b6_a9082a7e",
+      "title": "Learning task checklist",
+      "category": "Learning",
+      "access": "FREE"
+    },
+    {
+      "id": "dmo_mqk2p4b6_1fe376f0",
+      "title": "Night review checklist",
+      "category": "Review",
+      "access": "FREE"
+    }
+  ],
+  "userDmoLogs": [],
+  "testimonials": [
+    {
+      "id": "test_mqk2p4b6_598fd865",
+      "name": "Aarav",
+      "role": "New Associate",
+      "text": "The roadmap gave me clarity in my first week."
+    },
+    {
+      "id": "test_mqk2p4b6_8af526f6",
+      "name": "Meera",
+      "role": "Growth User",
+      "text": "Scripts and follow-up reminders helped me stay consistent."
+    },
+    {
+      "id": "test_mqk2p4b6_5363664c",
+      "name": "Kabir",
+      "role": "Leader",
+      "text": "Culture modules are useful for team onboarding."
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq_mqk2p4b6_26ff1b3b",
+      "q": "Is this the official Herbalife website?",
+      "a": "No. This is an independent associate education and business-support platform unless official authorization is provided."
+    },
+    {
+      "id": "faq_mqk2p4b6_66c203a8",
+      "q": "How does the 2-hour video room work?",
+      "a": "The timer counts only while the video is playing and resets daily according to your timezone."
+    },
+    {
+      "id": "faq_mqk2p4b6_b407a78f",
+      "q": "Can admin upload videos?",
+      "a": "Yes. Admin can add local/video URLs and generic uploads from the admin upload area."
+    },
+    {
+      "id": "faq_mqk2p4b6_421bfafd",
+      "q": "Are payments live?",
+      "a": "The project includes integration-ready placeholders. Add Razorpay/Stripe/Play Billing keys before production."
+    }
+  ],
+  "uploads": [],
+  "teamMembers": [
+    {
+      "userId": "usr_mqk2p49r_c5924486",
+      "coachId": "usr_c5e1ccc197",
+      "leaderId": "usr_adf8012b84",
+      "joinDate": "2026-06-20",
+      "role": "Associate",
+      "status": "Active",
+      "dmoScore": 82,
+      "trainingProgress": 64,
+      "followupsDue": 4,
+      "overdue": 1,
+      "lastActive": "2026-06-20T04:13:48.313980Z",
+      "roadmap": "30-Day Growth",
+      "profileComplete": true,
+      "welcomeCall": true,
+      "firstTraining": true,
+      "first10Prospects": true,
+      "firstInviteSent": true,
+      "firstFollowupDone": true,
+      "starterProgress": 76
+    },
+    {
+      "userId": "usr_387e11571f",
+      "coachId": "usr_c5e1ccc197",
+      "leaderId": "usr_adf8012b84",
+      "joinDate": "2026-06-20",
+      "role": "New Associate",
+      "status": "Needs Attention",
+      "dmoScore": 45,
+      "trainingProgress": 25,
+      "followupsDue": 2,
+      "overdue": 0,
+      "lastActive": "2026-06-16T04:13:48.314259Z",
+      "roadmap": "7-Day Starter",
+      "profileComplete": false,
+      "welcomeCall": false,
+      "firstTraining": true,
+      "first10Prospects": false,
+      "firstInviteSent": false,
+      "firstFollowupDone": false,
+      "starterProgress": 28
+    }
+  ],
+  "coachProfiles": [
+    {
+      "userId": "usr_c5e1ccc197",
+      "name": "Demo Coach",
+      "phone": "+91 90000 00000",
+      "whatsapp": "+91 90000 00000",
+      "city": "Lucknow",
+      "rank": "Leader Coach",
+      "supportTime": "10 AM - 7 PM",
+      "bio": "I help associates build daily discipline, follow-up confidence and team culture.",
+      "id": "coac_069d8d4055",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    }
+  ],
+  "coachTasks": [
+    {
+      "coachId": "usr_c5e1ccc197",
+      "associateId": "usr_mqk2p49r_c5924486",
+      "title": "Complete today DMO and add 5 follow-ups",
+      "description": "Use CRM and mark follow-ups done by night review.",
+      "status": "Pending",
+      "dueDate": "2026-06-20",
+      "id": "coac_dc5b9a1e48",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "coachId": "usr_c5e1ccc197",
+      "associateId": "usr_387e11571f",
+      "title": "Watch Welcome Training and add first 10 contacts",
+      "description": "Complete starter step 1 and send first simple invite.",
+      "status": "In Progress",
+      "dueDate": "2026-06-20",
+      "id": "coac_de1a80d75d",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    }
+  ],
+  "helpRequests": [
+    {
+      "userId": "usr_387e11571f",
+      "coachId": "usr_c5e1ccc197",
+      "title": "Need help with invitation script",
+      "message": "I feel awkward sending first message.",
+      "status": "Open",
+      "priority": "High",
+      "id": "help_04986c7cec",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    }
+  ],
+  "teamNotes": [
+    {
+      "coachId": "usr_c5e1ccc197",
+      "associateId": "usr_387e11571f",
+      "note": "Needs confidence in warm market invitation. Assign short script practice.",
+      "visibility": "coach",
+      "id": "team_51c25060fb",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    }
+  ],
+  "downloadItems": [
+    {
+      "title": "New Associate Starter Kit",
+      "category": "Starter Kit",
+      "description": "First 7 days roadmap, welcome checklist and action planner.",
+      "fileType": "PDF",
+      "access": "FREE",
+      "url": "/uploads/starter-kit-placeholder.pdf",
+      "downloads": 0,
+      "watermark": true,
+      "id": "down_8af0ab6e37",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "title": "30-Day DMO Planner",
+      "category": "Daily DMO",
+      "description": "Printable daily prospecting, follow-up and learning planner.",
+      "fileType": "PDF",
+      "access": "STARTER",
+      "url": "/uploads/dmo-planner-placeholder.pdf",
+      "downloads": 0,
+      "watermark": true,
+      "id": "down_038ab6f283",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "title": "Objection Handling Cheat Sheet",
+      "category": "Objections",
+      "description": "Safe, respectful replies for common objections.",
+      "fileType": "PDF",
+      "access": "GROWTH",
+      "url": "/uploads/objection-cheatsheet-placeholder.pdf",
+      "downloads": 0,
+      "watermark": true,
+      "id": "down_22fb9b439e",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "title": "Event Invitation Poster Template",
+      "category": "Events",
+      "description": "Premium editable poster concept for training/event invitation.",
+      "fileType": "PNG/PDF",
+      "access": "GROWTH",
+      "url": "/uploads/event-poster-placeholder.pdf",
+      "downloads": 0,
+      "watermark": true,
+      "id": "down_bdd06007df",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "title": "Coach Review Checklist",
+      "category": "Coach Tools",
+      "description": "Coach checklist for onboarding and weekly review.",
+      "fileType": "PDF",
+      "access": "LEADER",
+      "url": "/uploads/coach-checklist-placeholder.pdf",
+      "downloads": 0,
+      "watermark": true,
+      "id": "down_d9d30d17b1",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "title": "Customer Care Message Pack",
+      "category": "Customer Care",
+      "description": "Reorder, feedback and care message templates.",
+      "fileType": "DOC/PDF",
+      "access": "GROWTH",
+      "url": "/uploads/customer-care-placeholder.pdf",
+      "downloads": 0,
+      "watermark": true,
+      "id": "down_22d84b755d",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "title": "Compliance-Safe Content Guide",
+      "category": "Compliance",
+      "description": "Avoid medical, income and misleading claims in posts.",
+      "fileType": "PDF",
+      "access": "FREE",
+      "url": "/uploads/compliance-guide-placeholder.pdf",
+      "downloads": 0,
+      "watermark": false,
+      "id": "down_8e4d997482",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    }
+  ],
+  "downloadLogs": [],
+  "customerCare": [
+    {
+      "userId": "usr_mqk2p49r_c5924486",
+      "customerName": "Riya Sharma",
+      "phone": "9000000001",
+      "productInterest": "Wellness routine",
+      "purchaseDate": "2026-06-20",
+      "feedbackDate": "2026-06-20",
+      "reorderReminder": "2026-07-10",
+      "status": "Care Follow-up",
+      "notes": "Send usage routine reminder.",
+      "id": "cust_9947993acc",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "userId": "usr_mqk2p49r_c5924486",
+      "customerName": "Amit Verma",
+      "phone": "9000000002",
+      "productInterest": "Active lifestyle",
+      "purchaseDate": "2026-06-20",
+      "feedbackDate": "2026-06-20",
+      "reorderReminder": "2026-07-20",
+      "status": "Reorder Due",
+      "notes": "Ask feedback politely, no result claims.",
+      "id": "cust_a2fb8cfd18",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    }
+  ],
+  "events": [
+    {
+      "title": "Starter Orientation Zoom",
+      "dateTime": "2026-06-22T04:13:48.314625Z",
+      "location": "Online Zoom",
+      "link": "https://zoom.us/example",
+      "description": "New associate orientation and daily action plan.",
+      "host": "Demo Coach",
+      "access": "FREE",
+      "registered": [],
+      "attended": [],
+      "id": "even_de08245a53",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "title": "Follow-up Mastery Workshop",
+      "dateTime": "2026-06-25T04:13:48.314711Z",
+      "location": "Online",
+      "link": "https://zoom.us/example2",
+      "description": "Learn respectful follow-up flow and CRM discipline.",
+      "host": "Leader Coach",
+      "access": "GROWTH",
+      "registered": [],
+      "attended": [],
+      "id": "even_5b0fbed63f",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "title": "Leader Team Health Review",
+      "dateTime": "2026-06-28T04:13:48.314847Z",
+      "location": "Online",
+      "link": "https://zoom.us/leader",
+      "description": "Leader-only coaching, team health score and recognition review.",
+      "host": "Leader Coach",
+      "access": "LEADER",
+      "registered": [],
+      "attended": [],
+      "id": "even_b89ecb67ef",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    }
+  ],
+  "eventAttendance": [],
+  "qualifierRules": [
+    {
+      "name": "7-Day Starter Qualifier",
+      "description": "Recognizes completion of starter profile, DMO and first prospect discipline.",
+      "period": "7-Day",
+      "requiredDmo": 5,
+      "requiredProspects": 20,
+      "requiredFollowups": 10,
+      "requiredTraining": 1,
+      "requiredDownloads": 0,
+      "requiredEvents": 0,
+      "coachApproval": true,
+      "access": "STARTER",
+      "enabled": true,
+      "badgeName": "Starter Spark",
+      "id": "qual_13cc10f881",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "name": "30-Day Growth Qualifier",
+      "description": "Recognizes consistent daily action, training and follow-up discipline.",
+      "period": "30-Day",
+      "requiredDmo": 20,
+      "requiredProspects": 100,
+      "requiredFollowups": 50,
+      "requiredTraining": 5,
+      "requiredDownloads": 1,
+      "requiredEvents": 2,
+      "coachApproval": true,
+      "access": "GROWTH",
+      "enabled": true,
+      "badgeName": "Growth Builder",
+      "id": "qual_ce3b34ee0d",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "name": "Learning Champion",
+      "description": "Recognizes training and learning completion.",
+      "period": "Monthly",
+      "requiredDmo": 0,
+      "requiredProspects": 0,
+      "requiredFollowups": 0,
+      "requiredTraining": 10,
+      "requiredDownloads": 5,
+      "requiredEvents": 0,
+      "coachApproval": false,
+      "access": "STARTER",
+      "enabled": true,
+      "badgeName": "Learning Champion",
+      "id": "qual_1db55c1af7",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "name": "Follow-up Finisher",
+      "description": "Recognizes completion of 50 follow-ups without overdue discipline breakdown.",
+      "period": "Monthly",
+      "requiredDmo": 0,
+      "requiredProspects": 0,
+      "requiredFollowups": 50,
+      "requiredTraining": 0,
+      "requiredDownloads": 0,
+      "requiredEvents": 0,
+      "coachApproval": false,
+      "access": "GROWTH",
+      "enabled": true,
+      "badgeName": "Follow-up Finisher",
+      "id": "qual_bffd869e6c",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "name": "Team Builder Qualifier",
+      "description": "Recognizes onboarding and coaching discipline, not income or official rank.",
+      "period": "90-Day",
+      "requiredDmo": 0,
+      "requiredProspects": 0,
+      "requiredFollowups": 20,
+      "requiredTraining": 5,
+      "requiredDownloads": 2,
+      "requiredEvents": 2,
+      "coachApproval": true,
+      "access": "LEADER",
+      "enabled": true,
+      "badgeName": "Team Builder",
+      "id": "qual_248574b4ca",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    }
+  ],
+  "recognitionBadges": [
+    {
+      "badgeName": "Starter Spark",
+      "color": "emerald",
+      "description": "Profile, starter learning and first DMO actions complete.",
+      "id": "reco_c6fb0d1642",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "badgeName": "Growth Builder",
+      "color": "gold",
+      "description": "Recognized for consistency, DMO and follow-up discipline.",
+      "id": "reco_f464819c9c",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "badgeName": "Learning Champion",
+      "color": "blue",
+      "description": "Recognized for training completion and learning discipline.",
+      "id": "reco_fc871121cd",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "badgeName": "Customer Care Star",
+      "color": "rose",
+      "description": "Recognized for customer care follow-up and service attitude.",
+      "id": "reco_60776e0002",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "badgeName": "Team Builder",
+      "color": "purple",
+      "description": "Recognized for coaching support and team activity.",
+      "id": "reco_4fbff6d905",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    }
+  ],
+  "performanceEntries": [
+    {
+      "userId": "usr_mqk2p49r_c5924486",
+      "period": "Weekly",
+      "date": "2026-06-20",
+      "prospectsContacted": 18,
+      "followupsCompleted": 12,
+      "customersAdded": 2,
+      "customerCareMessages": 4,
+      "trainingVideosCompleted": 3,
+      "downloadsCompleted": 2,
+      "eventsAttended": 1,
+      "newAssociatesOnboarded": 0,
+      "dmoCompleted": 5,
+      "socialPostsCompleted": 4,
+      "coachTasksCompleted": 1,
+      "notes": "Good week of follow-up discipline.",
+      "proofUrl": "",
+      "status": "Submitted",
+      "id": "perf_37fa6820f3",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "id": "perf_mqlum90m_a44dd5e1",
+      "userId": "usr_mqk2p49r_c5924486",
+      "period": "Weekly",
+      "date": "2026-06-20",
+      "prospectsContacted": 5,
+      "followupsCompleted": 0,
+      "customersAdded": 0,
+      "customerCareMessages": 0,
+      "trainingVideosCompleted": 0,
+      "downloadsCompleted": 0,
+      "eventsAttended": 0,
+      "newAssociatesOnboarded": 0,
+      "dmoCompleted": 0,
+      "socialPostsCompleted": 0,
+      "coachTasksCompleted": 0,
+      "notes": "",
+      "proofUrl": "",
+      "status": "Submitted",
+      "createdAt": "2026-06-20T04:19:27.174Z",
+      "updatedAt": "2026-06-20T04:19:27.174Z"
+    }
+  ],
+  "recognitionAwards": [
+    {
+      "userId": "usr_mqk2p49r_c5924486",
+      "badgeName": "Learning Champion",
+      "qualifierName": "Learning Champion",
+      "status": "Approved",
+      "approvedBy": "usr_c5e1ccc197",
+      "awardedAt": "2026-06-20T04:13:48.313980Z",
+      "safeLine": "Recognized for consistency, learning and activity discipline on SNIPEX Associate Hub.",
+      "id": "reco_dc01206516",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    }
+  ],
+  "proofUploads": [],
+  "approvalLogs": [],
+  "recognitionShareLogs": [],
+  "finderTips": [
+    {
+      "title": "Warm Market List Builder",
+      "category": "New Associate Finder",
+      "body": "Write 50 people you already know and categorize them by relationship, interest and comfort level.",
+      "id": "find_daac192a79",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "title": "Daily 10 Contact Challenge",
+      "category": "New Associate Finder",
+      "body": "Contact 10 people respectfully using a short permission-based message. Track each response in CRM.",
+      "id": "find_19873fcc63",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "title": "Who can be a good associate?",
+      "category": "New Associate Finder",
+      "body": "Look for teachable, consistent, wellness-minded, people-friendly and growth-oriented contacts.",
+      "id": "find_cea4735026",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    },
+    {
+      "title": "Invite without pressure",
+      "category": "New Associate Finder",
+      "body": "Ask permission, keep it short, avoid hype, and offer a simple overview.",
+      "id": "find_4c22da4bb6",
+      "createdAt": "2026-06-20T04:13:48.313980Z",
+      "updatedAt": "2026-06-20T04:13:48.313980Z"
+    }
+  ],
+  "certificates": []
+}

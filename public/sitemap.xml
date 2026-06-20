@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>http://localhost:5055/</loc></url>
+  <url><loc>http://localhost:5055/#/pricing</loc></url>
+  <url><loc>http://localhost:5055/#/learning</loc></url>
+  <url><loc>http://localhost:5055/#/blog</loc></url>
+</urlset>
