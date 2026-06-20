@@ -1,0 +1,11 @@
+-- Production SQL blueprint. Local demo stores data in data/db.json.
+CREATE TABLE users (id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, role TEXT DEFAULT 'USER', plan TEXT DEFAULT 'FREE', currency TEXT DEFAULT 'INR', timezone TEXT DEFAULT 'Asia/Kolkata', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE plans (id TEXT PRIMARY KEY, code TEXT UNIQUE, name TEXT, monthly_inr INTEGER, annual_inr INTEGER, monthly_usd INTEGER, annual_usd INTEGER, badge TEXT, features JSONB, active BOOLEAN DEFAULT TRUE);
+CREATE TABLE subscriptions (id TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), plan_code TEXT, billing TEXT, currency TEXT, status TEXT, started_at TIMESTAMP, expires_at TIMESTAMP, amount INTEGER);
+CREATE TABLE payments (id TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), plan_code TEXT, billing TEXT, currency TEXT, amount INTEGER, discount INTEGER, provider TEXT, status TEXT, created_at TIMESTAMP);
+CREATE TABLE videos (id TEXT PRIMARY KEY, title TEXT, description TEXT, src TEXT, access TEXT, category TEXT, duration TEXT, created_at TIMESTAMP);
+CREATE TABLE daily_video_usage (id TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), date TEXT, used_seconds INTEGER DEFAULT 0, active_session_id TEXT, last_heartbeat_at TIMESTAMP, UNIQUE(user_id,date));
+CREATE TABLE video_progress (id TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), video_id TEXT REFERENCES videos(id), current_time INTEGER DEFAULT 0, completed BOOLEAN DEFAULT FALSE, updated_at TIMESTAMP, UNIQUE(user_id,video_id));
+CREATE TABLE blog_posts (id TEXT PRIMARY KEY, slug TEXT UNIQUE, title TEXT, category TEXT, tags JSONB, access TEXT, excerpt TEXT, body TEXT, image TEXT, published BOOLEAN, created_at TIMESTAMP);
+CREATE TABLE service_requests (id TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), service_id TEXT, name TEXT, phone TEXT, email TEXT, city TEXT, associate_level TEXT, problem TEXT, status TEXT, created_at TIMESTAMP, updated_at TIMESTAMP);
+CREATE TABLE prospects (id TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), name TEXT, phone TEXT, email TEXT, city TEXT, source TEXT, interest_level TEXT, notes TEXT, next_follow_up_date TEXT, reminder_status TEXT, status TEXT, created_at TIMESTAMP, updated_at TIMESTAMP);

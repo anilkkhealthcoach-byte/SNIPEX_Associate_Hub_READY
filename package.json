@@ -1,0 +1,21 @@
+{
+  "name": "snipex-associate-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SNIPEX Associate Hub - premium associate learning, subscription, CRM, video room and admin platform.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "seed": "node scripts/seed.js",
+    "build": "node scripts/build.js",
+    "android:build": "node scripts/android-build.js"
+  },
+  "keywords": ["snipex", "associate", "learning", "crm", "subscription"],
+  "author": "SNIPEX",
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "engines": {
+    "node": ">=18"
+  }
+}
