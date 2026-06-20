@@ -15,6 +15,22 @@ const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@snipex.local';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Admin@12345';
 const DISCLAIMER = 'This platform is an independent associate education and business-support platform. It is not the official Herbalife corporate website unless explicitly stated by authorized brand ownership. All wellness, product, income, and business-related content must follow applicable laws, brand guidelines, and platform policies.';
 
+// Live integration switches. DEMO_MODE=true keeps the JSON database login and demo checkout working.
+// DEMO_MODE=false activates Supabase/Razorpay flows when keys are provided.
+const DEMO_MODE = String(process.env.DEMO_MODE || 'true').toLowerCase() !== 'false';
+const AUTH_PROVIDER = String(process.env.AUTH_PROVIDER || (DEMO_MODE ? 'demo' : 'supabase')).toLowerCase();
+const SUPABASE_URL = process.env.SUPABASE_URL || '';
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || '';
+const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || '';
+const RAZORPAY_WEBHOOK_SECRET = process.env.RAZORPAY_WEBHOOK_SECRET || '';
+const RAZORPAY_ENABLED = String(process.env.RAZORPAY_ENABLED || 'false').toLowerCase() === 'true';
+const PAYMENT_MODE = process.env.PAYMENT_MODE || 'test';
+const PUBLIC_APP_URL = process.env.PUBLIC_APP_URL || `http://localhost:${PORT}`;
+const SUCCESS_URL = process.env.SUCCESS_URL || `${PUBLIC_APP_URL}/#/payment/success`;
+const FAILED_URL = process.env.FAILED_URL || `${PUBLIC_APP_URL}/#/payment/failed`;
+
 for (const dir of [DATA_DIR, UPLOADS, PUBLIC]) {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 }
@@ -253,7 +269,100 @@ function activeSubFor(db, userId) {
 }
 function routeParts(pathname) { return pathname.split('/').filter(Boolean); }
 function addDays(days) { return new Date(Date.now() + days*24*3600*1000).toISOString(); }
+function addMonths(n) { const d = new Date(); d.setMonth(d.getMonth() + n); return d.toISOString(); }
+function addYears(n) { const d = new Date(); d.setFullYear(d.getFullYear() + n); return d.toISOString(); }
 function sanitizeFileName(name) { return path.basename(String(name || 'upload.bin')).replace(/[^a-zA-Z0-9._-]/g, '_'); }
+function supabaseReady() { return !!(SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_SERVICE_ROLE_KEY); }
+function liveSupabaseAuth() { return !DEMO_MODE && AUTH_PROVIDER === 'supabase' && supabaseReady(); }
+function razorpayReady() { return !!(RAZORPAY_ENABLED && RAZORPAY_KEY_ID && RAZORPAY_KEY_SECRET); }
+function integrationStatus() {
+  return {
+    demoMode: DEMO_MODE,
+    authProvider: AUTH_PROVIDER,
+    supabase: { connected: supabaseReady(), urlPresent: !!SUPABASE_URL, anonKeyPresent: !!SUPABASE_ANON_KEY, serviceRoleKeyPresent: !!SUPABASE_SERVICE_ROLE_KEY },
+    razorpay: { enabled: RAZORPAY_ENABLED, connected: razorpayReady(), keyIdPresent: !!RAZORPAY_KEY_ID, secretPresent: !!RAZORPAY_KEY_SECRET, webhookSecretPresent: !!RAZORPAY_WEBHOOK_SECRET, mode: PAYMENT_MODE },
+    appUrl: PUBLIC_APP_URL, successUrl: SUCCESS_URL, failedUrl: FAILED_URL
+  };
+}
+function getSupabaseClients() {
+  const { createClient } = require('@supabase/supabase-js');
+  return {
+    anon: createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } }),
+    admin: createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
+  };
+}
+async function supabaseSignUp(body) {
+  const { anon, admin } = getSupabaseClients();
+  const email = String(body.email || '').trim().toLowerCase();
+  const password = String(body.password || '');
+  const name = String(body.name || body.fullName || 'New Associate').trim();
+  const { data, error } = await anon.auth.signUp({ email, password, options: { data: { full_name: name } } });
+  if (error) throw new Error(error.message);
+  const authUser = data.user;
+  if (!authUser) throw new Error('Supabase did not return a user. Check email confirmation settings.');
+  const profile = { id: authUser.id, full_name: name, email, phone: body.phone || '', city: body.city || '', role: (body.role || 'associate').toLowerCase(), plan: 'free', status: 'active', currency: body.currency || 'INR', timezone: body.timezone || 'Asia/Kolkata', updated_at: nowISO() };
+  const { error: profileError } = await admin.from('profiles').upsert(profile);
+  if (profileError) throw new Error('Signup created auth user but profile insert failed: ' + profileError.message);
+  return { authUser, profile };
+}
+async function supabaseSignIn(email, password) {
+  const { anon, admin } = getSupabaseClients();
+  const { data, error } = await anon.auth.signInWithPassword({ email, password });
+  if (error) throw new Error(error.message);
+  const authUser = data.user;
+  const { data: profile, error: profErr } = await admin.from('profiles').select('*').eq('id', authUser.id).single();
+  if (profErr) throw new Error('Login ok, but profile missing: ' + profErr.message);
+  return { authUser, session: data.session, profile };
+}
+function profileToLocalUser(profile) {
+  const role = String(profile.role || 'associate').toLowerCase() === 'admin' ? 'ADMIN' : String(profile.role || 'USER').toUpperCase().replace(/\s+/g, '_');
+  return { id: profile.id, name: profile.full_name || profile.email, email: profile.email, role, plan: String(profile.plan || 'free').toUpperCase(), currency: profile.currency || 'INR', timezone: profile.timezone || 'Asia/Kolkata', createdAt: profile.created_at || nowISO(), favorites: [] };
+}
+async function readRawBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', chunk => { body += chunk; if (body.length > 25 * 1024 * 1024) { reject(new Error('Payload too large')); req.destroy(); } });
+    req.on('end', () => resolve(body));
+    req.on('error', reject);
+  });
+}
+function calculateCheckoutAmount(db, planCode, billing, currency, couponCode) {
+  const plan = db.plans.find(p => p.code === String(planCode || '').toUpperCase());
+  if (!plan) throw new Error('Plan not found');
+  const bill = String(billing || 'MONTHLY').toUpperCase();
+  const cur = String(currency || 'INR').toUpperCase();
+  const amountKey = bill === 'ANNUAL' ? (cur === 'USD' ? 'annualUSD' : 'annualINR') : (cur === 'USD' ? 'monthlyUSD' : 'monthlyINR');
+  let amount = Number(plan[amountKey] || 0);
+  let discount = 0;
+  let coupon = null;
+  if (couponCode) {
+    coupon = db.coupons.find(c => c.active && c.code.toUpperCase() === String(couponCode).toUpperCase()) || null;
+    if (coupon) {
+      if (coupon.type === 'PERCENT') discount = Math.round(amount * coupon.value / 100);
+      if (coupon.type === 'FLAT_INR' && cur === 'INR') discount = Number(coupon.value || 0);
+      amount = Math.max(0, amount - discount);
+    }
+  }
+  return { plan, billing: bill, currency: cur, amount, discount, coupon };
+}
+function activateSubscription(db, user, plan, billing, currency, amount, provider, providerId) {
+  db.subscriptions = db.subscriptions.filter(s => !(s.userId === user.id && s.status === 'ACTIVE'));
+  const expiry = billing === 'ANNUAL' ? addYears(1) : addMonths(1);
+  const sub = { id: id('sub'), userId: user.id, planCode: plan.code, plan: plan.code.toLowerCase(), billing, billingCycle: billing.toLowerCase(), currency, status: 'ACTIVE', startedAt: nowISO(), starts_at: nowISO(), expiresAt: expiry, expires_at: expiry, amount, provider, provider_subscription_id: providerId || '' };
+  db.subscriptions.push(sub);
+  user.plan = plan.code; user.currency = currency;
+  return sub;
+}
+function verifyRazorpaySignature(orderId, paymentId, signature) {
+  const expected = crypto.createHmac('sha256', RAZORPAY_KEY_SECRET).update(`${orderId}|${paymentId}`).digest('hex');
+  try { return crypto.timingSafeEqual(Buffer.from(String(expected)), Buffer.from(String(signature || ''))); } catch { return false; }
+}
+function verifyWebhookSignature(rawBody, signature) {
+  if (!RAZORPAY_WEBHOOK_SECRET) return false;
+  const expected = crypto.createHmac('sha256', RAZORPAY_WEBHOOK_SECRET).update(rawBody).digest('hex');
+  try { return crypto.timingSafeEqual(Buffer.from(String(expected)), Buffer.from(String(signature || ''))); } catch { return false; }
+}
+function hasAccess(plan, requiredPlan) { return accessRank(plan) >= accessRank(requiredPlan); }
 
 async function handleApi(req, res, pathname) {
   const db = loadDb();
@@ -262,7 +371,7 @@ async function handleApi(req, res, pathname) {
   const parts = routeParts(pathname);
 
   try {
-    if (method === 'GET' && pathname === '/api/health') return ok(res, { name: db.settings.platformName, time: nowISO(), status: 'running' });
+    if (method === 'GET' && pathname === '/api/health') return ok(res, { name: db.settings.platformName, time: nowISO(), status: 'running', integrations: integrationStatus() });
     if (method === 'GET' && pathname === '/api/bootstrap') {
       return ok(res, {
         settings: db.settings,
@@ -271,32 +380,67 @@ async function handleApi(req, res, pathname) {
         testimonials: db.testimonials,
         faqs: db.faqs,
         stats: { courses: db.courses.length, scripts: db.scripts.length, problems: db.problems.length, services: db.services.length },
-        user: publicUser(user)
+        user: publicUser(user),
+        integrations: integrationStatus()
       });
+    }
+    if (method === 'GET' && pathname === '/api/auth/status') {
+      return ok(res, { integrations: integrationStatus() });
     }
     if (method === 'POST' && pathname === '/api/auth/register') {
       const body = await readBody(req);
       const email = String(body.email || '').trim().toLowerCase();
       const password = String(body.password || '');
-      const name = String(body.name || 'New Associate').trim();
+      const name = String(body.name || body.fullName || 'New Associate').trim();
       if (!email.includes('@') || password.length < 6) return fail(res, 400, 'Valid email and 6+ character password required');
+
+      if (liveSupabaseAuth()) {
+        try {
+          const { profile } = await supabaseSignUp(body);
+          const newUser = profileToLocalUser(profile);
+          const existingIndex = db.users.findIndex(u => u.id === newUser.id || u.email === newUser.email);
+          if (existingIndex >= 0) db.users[existingIndex] = { ...db.users[existingIndex], ...newUser };
+          else db.users.push({ ...newUser, passwordHash: 'SUPABASE_AUTH_USER' });
+          const token = crypto.randomBytes(32).toString('hex');
+          db.sessions.push({ token, userId: newUser.id, provider: 'supabase', createdAt: nowISO(), expiresAt: addDays(30) });
+          saveDb(db);
+          return ok(res, { user: publicUser(newUser), token, provider: 'supabase', message: 'Supabase signup ready. If email confirmation is enabled, verify email before login.' });
+        } catch (e) { return fail(res, 400, e.message); }
+      }
+
       if (db.users.some(u => u.email === email)) return fail(res, 409, 'Email already registered');
-      const newUser = { id: id('usr'), name, email, passwordHash: hashPassword(password), role: 'USER', plan: 'FREE', currency: body.currency || 'INR', timezone: body.timezone || 'Asia/Kolkata', createdAt: nowISO(), favorites: [] };
+      const roleRaw = String(body.role || 'USER').toUpperCase().replace(/\s+/g, '_');
+      const newUser = { id: id('usr'), name, email, passwordHash: hashPassword(password), role: roleRaw === 'ADMIN' ? 'USER' : roleRaw, plan: 'FREE', currency: body.currency || 'INR', timezone: body.timezone || 'Asia/Kolkata', createdAt: nowISO(), favorites: [] };
       db.users.push(newUser);
       const token = crypto.randomBytes(32).toString('hex');
-      db.sessions.push({ token, userId: newUser.id, createdAt: nowISO(), expiresAt: addDays(30) });
+      db.sessions.push({ token, userId: newUser.id, provider: 'demo', createdAt: nowISO(), expiresAt: addDays(30) });
       saveDb(db);
-      return ok(res, { user: publicUser(newUser), token });
+      return ok(res, { user: publicUser(newUser), token, provider: 'demo' });
     }
     if (method === 'POST' && pathname === '/api/auth/login') {
       const body = await readBody(req);
       const email = String(body.email || '').trim().toLowerCase();
+
+      if (liveSupabaseAuth()) {
+        try {
+          const { profile, session } = await supabaseSignIn(email, String(body.password || ''));
+          const supaUser = profileToLocalUser(profile);
+          const existingIndex = db.users.findIndex(u => u.id === supaUser.id || u.email === supaUser.email);
+          if (existingIndex >= 0) db.users[existingIndex] = { ...db.users[existingIndex], ...supaUser };
+          else db.users.push({ ...supaUser, passwordHash: 'SUPABASE_AUTH_USER' });
+          const token = crypto.randomBytes(32).toString('hex');
+          db.sessions.push({ token, userId: supaUser.id, provider: 'supabase', supabaseAccessToken: session?.access_token || '', createdAt: nowISO(), expiresAt: session?.expires_at ? new Date(session.expires_at*1000).toISOString() : addDays(30) });
+          saveDb(db);
+          return ok(res, { user: publicUser(supaUser), token, provider: 'supabase' });
+        } catch (e) { return fail(res, 401, e.message || 'Supabase login failed'); }
+      }
+
       const found = db.users.find(u => u.email === email);
       if (!found || !verifyPassword(String(body.password || ''), found.passwordHash)) return fail(res, 401, 'Invalid email or password');
       const token = crypto.randomBytes(32).toString('hex');
-      db.sessions.push({ token, userId: found.id, createdAt: nowISO(), expiresAt: addDays(30) });
+      db.sessions.push({ token, userId: found.id, provider: 'demo', createdAt: nowISO(), expiresAt: addDays(30) });
       saveDb(db);
-      return ok(res, { user: publicUser(found), token });
+      return ok(res, { user: publicUser(found), token, provider: 'demo' });
     }
     if (method === 'POST' && pathname === '/api/auth/logout') {
       const token = getToken(req);
@@ -318,8 +462,82 @@ async function handleApi(req, res, pathname) {
       if (!coupon) return fail(res, 404, 'Coupon not found or inactive');
       return ok(res, { coupon });
     }
+    if (method === 'GET' && pathname === '/api/payment/config') {
+      return ok(res, { ...integrationStatus(), publicKeyId: RAZORPAY_KEY_ID || '', supportedCurrencies: ['INR','USD'], plans: db.plans });
+    }
+    if (method === 'POST' && pathname === '/api/create-razorpay-order') {
+      const u = requireUser(req, res, db); if (!u) return;
+      const body = await readBody(req);
+      const { plan, billing, currency, amount, discount, coupon } = calculateCheckoutAmount(db, body.planId || body.planCode, body.billingCycle || body.billing, body.currency || 'INR', body.couponCode || body.coupon);
+      if (currency !== 'INR') return fail(res, 400, 'Razorpay checkout is enabled for INR only. USD can use Stripe placeholder later.');
+      if (plan.code === 'FREE' || amount <= 0) {
+        const sub = activateSubscription(db, u, plan, billing, currency, 0, 'FREE', 'free_plan');
+        saveDb(db);
+        return ok(res, { free: true, subscription: sub, message: 'Free plan activated.' });
+      }
+      const amountPaise = Math.round(amount * 100);
+      if (DEMO_MODE || !razorpayReady()) {
+        const order = { id: 'order_demo_' + crypto.randomBytes(8).toString('hex'), amount: amountPaise, currency, receipt: id('receipt') };
+        const payment = { id: id('pay'), userId: u.id, planCode: plan.code, billing, currency, amount, amountPaise, discount, coupon: coupon?.code || '', provider: 'RAZORPAY_DEMO', status: 'PENDING', orderId: order.id, order_id: order.id, createdAt: nowISO(), note: 'Demo mode order. Add Razorpay keys and DEMO_MODE=false for live verification.' };
+        db.payments.push(payment); saveDb(db);
+        return ok(res, { order, key_id: RAZORPAY_KEY_ID || 'rzp_test_demo_key', plan, amount, discount, demoMode: true, message: 'Demo Razorpay order created. No real charge.' });
+      }
+      try {
+        const Razorpay = require('razorpay');
+        const instance = new Razorpay({ key_id: RAZORPAY_KEY_ID, key_secret: RAZORPAY_KEY_SECRET });
+        const order = await instance.orders.create({ amount: amountPaise, currency: 'INR', receipt: id('receipt'), notes: { userId: u.id, planCode: plan.code, billing, coupon: coupon?.code || '' } });
+        const payment = { id: id('pay'), userId: u.id, planCode: plan.code, billing, currency, amount, amountPaise, discount, coupon: coupon?.code || '', provider: 'RAZORPAY', status: 'PENDING', orderId: order.id, order_id: order.id, createdAt: nowISO() };
+        db.payments.push(payment); saveDb(db);
+        return ok(res, { order, key_id: RAZORPAY_KEY_ID, plan, amount, discount, demoMode: false });
+      } catch (e) { return fail(res, 500, 'Razorpay order creation failed: ' + e.message); }
+    }
+    if (method === 'POST' && pathname === '/api/verify-razorpay-payment') {
+      const u = requireUser(req, res, db); if (!u) return;
+      const body = await readBody(req);
+      const orderId = body.razorpay_order_id || body.order_id;
+      const paymentId = body.razorpay_payment_id || body.payment_id;
+      const signature = body.razorpay_signature || body.signature;
+      const record = db.payments.find(p => p.orderId === orderId || p.order_id === orderId);
+      if (!record) return fail(res, 404, 'Pending order not found');
+      if (record.status === 'SUCCESS') return ok(res, { payment: record, subscription: activeSubFor(db, record.userId), duplicate: true });
+      let verified = false;
+      if (record.provider === 'RAZORPAY_DEMO' || DEMO_MODE) {
+        verified = String(paymentId || '').startsWith('pay_demo_') || body.demo === true;
+      } else {
+        if (!signature) return fail(res, 400, 'Payment signature missing');
+        verified = verifyRazorpaySignature(orderId, paymentId, signature);
+      }
+      if (!verified) { record.status = 'FAILED'; record.failureReason = 'Signature verification failed'; record.updatedAt = nowISO(); saveDb(db); return fail(res, 400, 'Payment verification failed'); }
+      const plan = db.plans.find(p => p.code === record.planCode);
+      if (!plan) return fail(res, 404, 'Plan missing for payment');
+      record.status = 'SUCCESS'; record.paymentId = paymentId; record.payment_id = paymentId; record.signature = signature || 'DEMO_VERIFIED'; record.verifiedAt = nowISO();
+      const targetUser = db.users.find(x => x.id === record.userId) || u;
+      const sub = activateSubscription(db, targetUser, plan, record.billing, record.currency, record.amount, record.provider, paymentId);
+      saveDb(db);
+      return ok(res, { payment: record, subscription: sub, successUrl: SUCCESS_URL });
+    }
+    if (method === 'POST' && pathname === '/api/razorpay/webhook') {
+      const raw = await readRawBody(req);
+      const signature = req.headers['x-razorpay-signature'];
+      if (!DEMO_MODE && !verifyWebhookSignature(raw, signature)) return fail(res, 400, 'Invalid webhook signature');
+      let payload = {}; try { payload = JSON.parse(raw || '{}'); } catch { return fail(res, 400, 'Invalid webhook JSON'); }
+      const entity = payload.payload?.payment?.entity || payload.payload?.order?.entity || {};
+      const orderId = entity.order_id || payload.payload?.order?.entity?.id || '';
+      const paymentId = entity.id || '';
+      let record = db.payments.find(p => p.orderId === orderId || p.order_id === orderId);
+      if (!record) {
+        record = { id: id('pay'), userId: '', provider: 'RAZORPAY_WEBHOOK', orderId, order_id: orderId, paymentId, payment_id: paymentId, amount: entity.amount ? Number(entity.amount)/100 : 0, currency: entity.currency || 'INR', status: 'WEBHOOK_RECEIVED', createdAt: nowISO() };
+        db.payments.push(record);
+      }
+      record.raw_payload = payload; record.webhookEvent = payload.event; record.webhookAt = nowISO();
+      if (payload.event === 'payment.captured') record.status = record.status === 'SUCCESS' ? 'SUCCESS' : 'CAPTURED_BY_WEBHOOK';
+      if (payload.event === 'payment.failed') record.status = 'FAILED';
+      saveDb(db);
+      return ok(res, { received: true });
+    }
     if (method === 'POST' && pathname === '/api/checkout') {
       const u = requireUser(req, res, db); if (!u) return;
+      if (!DEMO_MODE && RAZORPAY_ENABLED) return fail(res, 400, 'Live mode active. Use Razorpay order creation and server verification checkout.');
       const body = await readBody(req);
       const plan = db.plans.find(p => p.code === String(body.planCode || '').toUpperCase());
       if (!plan) return fail(res, 404, 'Plan not found');
@@ -464,6 +682,150 @@ async function handleApi(req, res, pathname) {
       return ok(res, { progress: prog });
     }
 
+
+
+    // ================= FULL PRO MODULES: Team, Coach, Downloads, Recognition, Events =================
+    if (method === 'GET' && pathname === '/api/team') {
+      const u = requireUser(req, res, db); if (!u) return;
+      const coachProfile = (db.coachProfiles || []).find(c => c.userId === (u.coachId || '') ) || (db.coachProfiles || [])[0] || null;
+      const visibleMembers = (u.role === 'ADMIN' || String(u.role).includes('COACH'))
+        ? (db.teamMembers || [])
+        : (db.teamMembers || []).filter(m => m.userId === u.id || m.coachId === u.id || m.leaderId === u.id);
+      const enrichMember = (m) => ({ ...m, user: publicUser((db.users || []).find(x=>x.id===m.userId)), coach: publicUser((db.users || []).find(x=>x.id===m.coachId)) });
+      const members = visibleMembers.map(enrichMember);
+      const tasks = (db.coachTasks || []).filter(t => u.role === 'ADMIN' || t.coachId === u.id || t.associateId === u.id).map(t=>({ ...t, coach: publicUser((db.users||[]).find(x=>x.id===t.coachId)), associate: publicUser((db.users||[]).find(x=>x.id===t.associateId)) }));
+      const active = members.filter(m => String(m.status||'').toLowerCase()==='active').length;
+      const avgDmo = members.length ? Math.round(members.reduce((a,b)=>a+Number(b.dmoScore||0),0)/members.length) : 0;
+      const overdue = members.reduce((a,b)=>a+Number(b.overdue||0),0);
+      const inactive = members.filter(m => new Date(m.lastActive||0).getTime() < Date.now() - 3*24*3600*1000);
+      const teamHealthScore = Math.max(5, Math.min(100, Math.round((avgDmo*0.45) + ((members.length?active/members.length:0)*35) + (20 - Math.min(20, overdue*3)))));
+      return ok(res, { coachProfile, members, tasks, notes: db.teamNotes || [], helpRequests: db.helpRequests || [], teamHealthScore, activeToday: active, inactiveAlerts: inactive, overdueFollowups: overdue });
+    }
+    if (method === 'POST' && pathname === '/api/team/task') {
+      const u = requireUser(req, res, db); if (!u) return;
+      if (!(u.role === 'ADMIN' || String(u.role).includes('COACH'))) return fail(res, 403, 'Coach role required to assign tasks');
+      const body = await readBody(req);
+      const task = { id: id('task'), coachId: u.id, associateId: body.associateId, title: body.title || 'Coach assigned task', description: body.description || '', status: 'Pending', dueDate: body.dueDate || '', createdAt: nowISO(), updatedAt: nowISO() };
+      db.coachTasks = db.coachTasks || []; db.coachTasks.push(task); saveDb(db); return ok(res, { item: task });
+    }
+    if (method === 'PUT' && parts[0] === 'api' && parts[1] === 'team' && parts[2] === 'task' && parts[3]) {
+      const u = requireUser(req, res, db); if (!u) return;
+      const body = await readBody(req);
+      const task = (db.coachTasks || []).find(t => t.id === parts[3] && (t.associateId === u.id || t.coachId === u.id || u.role === 'ADMIN'));
+      if (!task) return fail(res, 404, 'Task not found');
+      Object.assign(task, body, { updatedAt: nowISO() }); saveDb(db); return ok(res, { item: task });
+    }
+    if (method === 'POST' && pathname === '/api/team/help') {
+      const u = requireUser(req, res, db); if (!u) return;
+      const body = await readBody(req);
+      const coach = (db.teamMembers || []).find(m => m.userId === u.id)?.coachId || (db.coachProfiles || [])[0]?.userId || '';
+      const request = { id: id('help'), userId: u.id, coachId: coach, title: body.title || 'Help request', message: body.message || '', priority: body.priority || 'Normal', status: 'Open', createdAt: nowISO(), updatedAt: nowISO() };
+      db.helpRequests = db.helpRequests || []; db.helpRequests.push(request); saveDb(db); return ok(res, { item: request });
+    }
+
+    if (method === 'GET' && pathname === '/api/downloads') {
+      const items = (db.downloadItems || []).map(d => ({ ...d, locked: !canAccess(user, d.access), downloadCount: (db.downloadLogs || []).filter(l=>l.itemId===d.id).length }));
+      return ok(res, { items, logs: user ? (db.downloadLogs || []).filter(l=>l.userId===user.id) : [] });
+    }
+    if (method === 'POST' && parts[0] === 'api' && parts[1] === 'downloads' && parts[2] && parts[3] === 'download') {
+      const u = requireUser(req, res, db); if (!u) return;
+      const item = (db.downloadItems || []).find(d => d.id === parts[2]);
+      if (!item) return fail(res, 404, 'Download item not found');
+      if (!canAccess(u, item.access)) return fail(res, 403, 'Upgrade to unlock this download');
+      const log = { id: id('dlog'), userId: u.id, itemId: item.id, itemTitle: item.title, watermarkText: item.watermark ? `Downloaded by: ${u.name} | Date: ${todayKey(u.timezone || 'Asia/Kolkata')} | Platform: SNIPEX Associate Hub` : '', downloadedAt: nowISO() };
+      db.downloadLogs = db.downloadLogs || []; db.downloadLogs.push(log); item.downloads = Number(item.downloads||0)+1; saveDb(db); return ok(res, { item, log, url: item.url || '#' });
+    }
+
+    if (method === 'GET' && pathname === '/api/customer-care') {
+      const u = requireUser(req, res, db); if (!u) return;
+      return ok(res, { items: (db.customerCare || []).filter(c => c.userId === u.id || u.role === 'ADMIN') });
+    }
+    if (method === 'POST' && pathname === '/api/customer-care') {
+      const u = requireUser(req, res, db); if (!u) return;
+      const body = await readBody(req);
+      const item = { id: id('cust'), userId: u.id, customerName: body.customerName || 'Customer', phone: body.phone || '', productInterest: body.productInterest || '', purchaseDate: body.purchaseDate || '', feedbackDate: body.feedbackDate || '', reorderReminder: body.reorderReminder || '', status: body.status || 'Care Follow-up', notes: body.notes || '', createdAt: nowISO(), updatedAt: nowISO() };
+      db.customerCare = db.customerCare || []; db.customerCare.push(item); saveDb(db); return ok(res, { item });
+    }
+    if (method === 'PUT' && parts[0] === 'api' && parts[1] === 'customer-care' && parts[2]) {
+      const u = requireUser(req, res, db); if (!u) return;
+      const item = (db.customerCare || []).find(c => c.id === parts[2] && (c.userId === u.id || u.role === 'ADMIN'));
+      if (!item) return fail(res, 404, 'Customer record not found');
+      const body = await readBody(req); Object.assign(item, body, { updatedAt: nowISO() }); saveDb(db); return ok(res, { item });
+    }
+
+    if (method === 'GET' && pathname === '/api/finder') {
+      return ok(res, { tips: db.finderTips || [], categories: ['Student','Homemaker','Fitness lover','Job seeker','Part-time income seeker','Existing customer','Friend/family','Instagram follower','Local business contact','Wellness interest contact'] });
+    }
+
+    if (method === 'GET' && pathname === '/api/events') {
+      const items = (db.events || []).map(e => ({ ...e, locked: !canAccess(user, e.access), registeredCount: (e.registered||[]).length, attendedCount: (e.attended||[]).length, registered: !!(user && (e.registered||[]).includes(user.id)) }));
+      return ok(res, { items });
+    }
+    if (method === 'POST' && parts[0] === 'api' && parts[1] === 'events' && parts[2] && parts[3] === 'register') {
+      const u = requireUser(req, res, db); if (!u) return;
+      const event = (db.events || []).find(e => e.id === parts[2]);
+      if (!event) return fail(res, 404, 'Event not found');
+      if (!canAccess(u, event.access)) return fail(res, 403, 'Upgrade to register for this event');
+      event.registered = event.registered || []; if (!event.registered.includes(u.id)) event.registered.push(u.id);
+      const attendance = { id: id('evtatt'), userId: u.id, eventId: event.id, status: 'Registered', createdAt: nowISO(), updatedAt: nowISO() };
+      db.eventAttendance = db.eventAttendance || []; db.eventAttendance.push(attendance); saveDb(db); return ok(res, { event, attendance });
+    }
+
+    if (method === 'GET' && pathname === '/api/recognition') {
+      const u = user;
+      const awards = (db.recognitionAwards || []).map(a=>({ ...a, user: publicUser((db.users||[]).find(x=>x.id===a.userId)), approvedByUser: publicUser((db.users||[]).find(x=>x.id===a.approvedBy)) }));
+      const mine = u ? awards.filter(a=>a.userId===u.id) : [];
+      const entries = u ? (db.performanceEntries || []).filter(e=>e.userId===u.id || u.role==='ADMIN') : [];
+      return ok(res, { rules: db.qualifierRules || [], badges: db.recognitionBadges || [], awards, mine, entries });
+    }
+    if (method === 'POST' && pathname === '/api/performance') {
+      const u = requireUser(req, res, db); if (!u) return;
+      const b = await readBody(req);
+      const entry = { id: id('perf'), userId: u.id, period: b.period || 'Weekly', date: b.date || todayKey(u.timezone || 'Asia/Kolkata'), prospectsContacted: Number(b.prospectsContacted||0), followupsCompleted: Number(b.followupsCompleted||0), customersAdded: Number(b.customersAdded||0), customerCareMessages: Number(b.customerCareMessages||0), trainingVideosCompleted: Number(b.trainingVideosCompleted||0), downloadsCompleted: Number(b.downloadsCompleted||0), eventsAttended: Number(b.eventsAttended||0), newAssociatesOnboarded: Number(b.newAssociatesOnboarded||0), dmoCompleted: Number(b.dmoCompleted||0), socialPostsCompleted: Number(b.socialPostsCompleted||0), coachTasksCompleted: Number(b.coachTasksCompleted||0), notes: b.notes || '', proofUrl: b.proofUrl || '', status: 'Submitted', createdAt: nowISO(), updatedAt: nowISO() };
+      db.performanceEntries = db.performanceEntries || []; db.performanceEntries.push(entry); saveDb(db); return ok(res, { item: entry });
+    }
+    if (method === 'POST' && pathname === '/api/recognition/evaluate') {
+      const u = requireUser(req, res, db); if (!u) return;
+      const entries = (db.performanceEntries || []).filter(e=>e.userId===u.id);
+      const totals = entries.reduce((a,e)=>{ ['prospectsContacted','followupsCompleted','trainingVideosCompleted','downloadsCompleted','eventsAttended','dmoCompleted','newAssociatesOnboarded','coachTasksCompleted'].forEach(k=>a[k]=(a[k]||0)+Number(e[k]||0)); return a; },{});
+      const recommendations = (db.qualifierRules||[]).map(r=>{
+        const missing=[];
+        if ((totals.dmoCompleted||0) < Number(r.requiredDmo||0)) missing.push(`${Number(r.requiredDmo||0)-(totals.dmoCompleted||0)} more DMO days`);
+        if ((totals.prospectsContacted||0) < Number(r.requiredProspects||0)) missing.push(`${Number(r.requiredProspects||0)-(totals.prospectsContacted||0)} prospects`);
+        if ((totals.followupsCompleted||0) < Number(r.requiredFollowups||0)) missing.push(`${Number(r.requiredFollowups||0)-(totals.followupsCompleted||0)} follow-ups`);
+        if ((totals.trainingVideosCompleted||0) < Number(r.requiredTraining||0)) missing.push(`${Number(r.requiredTraining||0)-(totals.trainingVideosCompleted||0)} training videos`);
+        if ((totals.downloadsCompleted||0) < Number(r.requiredDownloads||0)) missing.push(`${Number(r.requiredDownloads||0)-(totals.downloadsCompleted||0)} downloads`);
+        if ((totals.eventsAttended||0) < Number(r.requiredEvents||0)) missing.push(`${Number(r.requiredEvents||0)-(totals.eventsAttended||0)} event attendance`);
+        const totalReq = Number(r.requiredDmo||0)+Number(r.requiredProspects||0)+Number(r.requiredFollowups||0)+Number(r.requiredTraining||0)+Number(r.requiredDownloads||0)+Number(r.requiredEvents||0) || 1;
+        const done = Math.min(totalReq, (totals.dmoCompleted||0)+(totals.prospectsContacted||0)+(totals.followupsCompleted||0)+(totals.trainingVideosCompleted||0)+(totals.downloadsCompleted||0)+(totals.eventsAttended||0));
+        return { rule: r, qualified: missing.length===0, progress: Math.round(done/totalReq*100), missing };
+      });
+      return ok(res, { totals, recommendations });
+    }
+    if (method === 'POST' && parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'recognition' && parts[3] === 'approve') {
+      const u = requireAdmin(req, res, db); if (!u) return;
+      const b = await readBody(req);
+      const target = (db.users||[]).find(x=>x.id===b.userId || x.email===b.email);
+      if (!target) return fail(res, 404, 'User not found');
+      const award = { id: id('award'), userId: target.id, badgeName: b.badgeName || 'Coach Approved Achiever', qualifierName: b.qualifierName || 'SNIPEX Coach Approved Achiever', status: 'Approved', approvedBy: u.id, awardedAt: nowISO(), safeLine: 'Recognized for consistency, learning, training completion, and activity discipline on SNIPEX Associate Hub.', createdAt: nowISO(), updatedAt: nowISO() };
+      db.recognitionAwards = db.recognitionAwards || []; db.recognitionAwards.push(award);
+      db.approvalLogs = db.approvalLogs || []; db.approvalLogs.push({ id: id('appr'), awardId: award.id, action: 'Approved', by: u.id, note: b.note || '', createdAt: nowISO() });
+      saveDb(db); return ok(res, { award });
+    }
+    if (method === 'GET' && pathname === '/api/admin/uploads') {
+      const u = requireAdmin(req, res, db); if (!u) return;
+      return ok(res, { uploads: db.uploads || [], downloads: db.downloadItems || [], logs: db.downloadLogs || [] });
+    }
+
+    if (method === 'GET' && pathname === '/api/admin/payments') {
+      const u = requireAdmin(req, res, db); if (!u) return;
+      const rows = (db.payments || []).slice().reverse().map(p => ({ ...p, user: publicUser(db.users.find(x => x.id === p.userId)) }));
+      return ok(res, { items: rows, integrations: integrationStatus() });
+    }
+    if (method === 'GET' && pathname === '/api/admin/integration-status') {
+      const u = requireAdmin(req, res, db); if (!u) return;
+      return ok(res, { integrations: integrationStatus() });
+    }
     if (method === 'GET' && pathname === '/api/admin/stats') {
       const u = requireAdmin(req, res, db); if (!u) return;
       return ok(res, { stats: {
@@ -539,7 +901,7 @@ function serveStatic(req, res, pathname) {
   if (!resolved.startsWith(PUBLIC) && !resolved.startsWith(UPLOADS)) { res.writeHead(403); res.end('Forbidden'); return; }
   if (!fs.existsSync(resolved) || fs.statSync(resolved).isDirectory()) filePath = path.join(PUBLIC, 'index.html');
   const ext = path.extname(filePath).toLowerCase();
-  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.mp4': 'video/mp4', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
+  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.mp4': 'video/mp4', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.xml': 'application/xml' };
   res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream' });
   fs.createReadStream(filePath).pipe(res);
 }

@@ -11,10 +11,22 @@
     "build": "node scripts/build.js",
     "android:build": "node scripts/android-build.js"
   },
-  "keywords": ["snipex", "associate", "learning", "crm", "subscription"],
+  "keywords": [
+    "snipex",
+    "associate",
+    "learning",
+    "crm",
+    "subscription"
+  ],
   "author": "SNIPEX",
   "license": "UNLICENSED",
-  "dependencies": {},
+  "dependencies": {
+    "@supabase/supabase-js": "^2.48.1",
+    "razorpay": "^2.9.6",
+    "dotenv": "^16.4.7",
+    "helmet": "^8.0.0",
+    "express-rate-limit": "^7.5.0"
+  },
   "engines": {
     "node": ">=18"
   }
